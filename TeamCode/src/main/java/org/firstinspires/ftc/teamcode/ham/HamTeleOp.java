@@ -83,9 +83,9 @@ public class HamTeleOp extends OpMode {
         // For this configuration, intake is considered the front
         //Pose3D tagPose = null;
         if (gamepad1.x && (robot.vision != null)) {
-            robot.tagAligner.alignToTag(-10.35, 55.10, -163.3, telemetry);
+            robot.tagAligner.alignToTag(-6.5, 52.75, -162.5, telemetry);
         } else if (gamepad1.y && (robot.vision != null)) {
-            robot.tagAligner.alignToTag(-5.2, 49.1,  161.4, telemetry);
+            robot.tagAligner.alignToTag(-4.3, 50.0, 165.0, telemetry);
         } else {
             robot.drive.driveFieldCentric(gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x, maxSpeed);
         }

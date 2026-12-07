@@ -23,6 +23,11 @@ public class AprilTagAligner {
     private double ALIGN_MAX_POWER;
     private double ALIGN_MAX_TURN_POWER;
 
+    // +1 or -1 multipliers applied to each drive command; see setDirections().
+    private double forwardSign = 1.0;
+    private double strafeSign = 1.0;
+    private double turnSign = 1.0;
+
     private final MecanumDrive drive;
     private final LimelightVision vision;
 
@@ -41,6 +46,24 @@ public class AprilTagAligner {
         ALIGN_TURN_POWER_PER_DEGREE = alignTurnPowerPerDegree;
         ALIGN_MAX_POWER = alignMaxPower;
         ALIGN_MAX_TURN_POWER = alignMaxTurnPower;
+    }
+
+    /**
+     * Reverses individual alignment commands for robots whose camera or drivetrain doesn't match
+     * the default assumptions: camera mounted upright, facing MecanumDrive's forward direction,
+     * and MecanumDrive's turn input truly turning the robot clockwise. Defaults are all false.
+     *
+     * To find the right values, zero out all but one gain in {@link #Init} and check that the
+     * robot moves toward the target on that axis; reverse the axis if it moves away.
+     *
+     * @param reverseForward reverse the forward/backward correction (e.g. camera faces the drive's back).
+     * @param reverseStrafe  reverse the left/right correction (camera faces the back, or image is mirrored).
+     * @param reverseTurn    reverse the turn correction (drive turn is mirrored, or camera is upside down).
+     */
+    public void setDirections(boolean reverseForward, boolean reverseStrafe, boolean reverseTurn) {
+        forwardSign = reverseForward ? -1.0 : 1.0;
+        strafeSign = reverseStrafe ? -1.0 : 1.0;
+        turnSign = reverseTurn ? -1.0 : 1.0;
     }
 
     /**
@@ -73,7 +96,8 @@ public class AprilTagAligner {
 
         // Commands are already limited below, so avoid scaling them a second time in the drive.
         drive.setMaxSpeed(1.0);
-        drive.driveRobotCentric(forward, strafeRight, turnClockwise);
+        drive.driveRobotCentric(forward * forwardSign, strafeRight * strafeSign,
+                turnClockwise * turnSign);
 
         boolean aligned = Math.abs(xError) <= ALIGN_TOLERANCE_IN
                 && Math.abs(zError) <= ALIGN_TOLERANCE_IN

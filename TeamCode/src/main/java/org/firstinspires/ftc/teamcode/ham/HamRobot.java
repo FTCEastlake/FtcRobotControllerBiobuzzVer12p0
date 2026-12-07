@@ -28,8 +28,16 @@ public class HamRobot {
 
     public static final double MAX_SPEED = 1.0;
 
+    // Note: the LimeLight on Ham is upside-down.
+    // Make sure the stream orientation is configured to upside-down at http://192.168.43.1:5801
     public static final boolean USE_LIMELIGHT = true;
     public static final int LIMELIGHT_PIPELINE = 0;
+    // AprilTag alignment command directions (see AprilTagAligner.setDirections).
+    // Measured on Ham: tag square in front reads yaw -180; sliding left makes X more negative
+    // (upside-down camera mirrors X); turning right moves yaw from -180 toward -160.
+    public static final boolean ALIGN_REVERSE_FORWARD = true;  // camera faces the drive's back (intake side)
+    public static final boolean ALIGN_REVERSE_STRAFE = false;  // camera mirror cancels the drive's reversed strafe
+    public static final boolean ALIGN_REVERSE_TURN = true;     // drive turn is mirrored (TeleOp inverts it too)
 
     public static final int LAUNCHER_TARGET_VELOCITY = 15000;    //1250;  (max = 5850 rpm, 117 r[m * 50 gear ratio)
     public static final int LAUNCHER_MIN_VELOCITY = 1200;
@@ -95,6 +103,9 @@ public class HamRobot {
             tagAligner.Init(
                     alignToleranceIn, alignYawToleranceDeg, alignPowerPerInch,
                     alignTurnPowerPerDegree, alignMaxPower, alignMaxTurnPower);
+
+            // See the ALIGN_REVERSE_* constants above for why each axis is set the way it is.
+            tagAligner.setDirections(ALIGN_REVERSE_FORWARD, ALIGN_REVERSE_STRAFE, ALIGN_REVERSE_TURN);
         }
     }
 

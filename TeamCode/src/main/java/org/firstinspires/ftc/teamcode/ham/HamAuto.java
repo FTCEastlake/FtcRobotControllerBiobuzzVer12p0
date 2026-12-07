@@ -9,6 +9,7 @@ import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
+import com.pedropathing.ivy.CommandBuilder;
 import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
@@ -38,17 +39,7 @@ public class HamAuto extends OpMode {
     private final Pose shootPose2 = poseFactory.of(40, -15, -180);
     private final Pose shootPose3 = poseFactory.of(0, -15, -270);
     private final Pose parkPose = poseFactory.of(0, 0, 0);
-
-
-    //*************************************************************
-    // Creating the paths
-    //*************************************************************
-
-    // Drive directly from the start pose to the park pose.
-    private Path startToShoot1()  { return line(startPose, shootPose1).linear(startPose, shootPose1); }
-    private Path Shoot1ToShoot2() { return line(shootPose1, shootPose2).linear(shootPose1, shootPose2); }
-    private Path Shoot2ToShoot3() { return line(shootPose2, shootPose3).linear(shootPose2, shootPose3); }
-    private Path shoot3ToPark()   { return line(shootPose3, parkPose).linear(shootPose3, parkPose); }
+    private Pose currentPosition;   // This will be updated as the robot moves through the routine. Initially, it is set to the startPose in init().
 
 
     //*************************************************************
@@ -58,26 +49,30 @@ public class HamAuto extends OpMode {
     private Command autoRoutine() {
         return sequential(
 
-                follow(follower, startToShoot1()),
-                Command.build()
-                        .setStart(shooterTimer::reset)                      // start timer
-                        //.setExecute(() -> robot.runShooter(true, 1.0))    // add in the code you want to execute
-                        .setDone(() -> shooterTimer.seconds() >= 3.0),      // stop timer after 3 seconds
+                MoveTo(shootPose1),
+                runForDuration(() -> robot.runShooter(true, 1.0), 3.0),
 
-                follow(follower, Shoot1ToShoot2()),
-                Command.build()
-                        .setStart(shooterTimer::reset)                      // start timer
-                        //.setExecute(() -> robot.runShooter(true, 1.0))    // add in the code you want to execute
-                        .setDone(() -> shooterTimer.seconds() >= 3.0),      // stop timer after 3 seconds
+                MoveTo(shootPose2),
+                runForDuration(() -> robot.runShooter(true, 1.0), 3.0),
 
-                follow(follower, Shoot2ToShoot3()),
-                Command.build()
-                        .setStart(shooterTimer::reset)                      // start timer
-                        //.setExecute(() -> robot.runShooter(true, 1.0))    // add in the code you want to execute
-                        .setDone(() -> shooterTimer.seconds() >= 3.0),      // stop timer after 3 seconds
+                MoveTo(shootPose3),
+                runForDuration(() -> robot.runShooter(true, 1.0), 3.0),
 
-                follow(follower, shoot3ToPark())
+                MoveTo(parkPose)
         );
+    }
+
+    private CommandBuilder MoveTo(Pose nextPosition) {
+        Path path = line(currentPosition, nextPosition).linear(currentPosition, nextPosition);
+        currentPosition = nextPosition;
+        return follow(follower, path);
+    }
+
+    private CommandBuilder runForDuration(Runnable execute, double timeoutSeconds) {
+        return Command.build()
+                .setStart(shooterTimer::reset)
+                .setExecute(execute)
+                .setDone(() -> shooterTimer.seconds() >= timeoutSeconds);
     }
 
     @Override
@@ -87,6 +82,7 @@ public class HamAuto extends OpMode {
         Scheduler.reset();
         robot = new HamRobot(hardwareMap);
         follower = Constants.create(hardwareMap);
+        currentPosition = startPose;
         follower.setPose(startPose);
         follower.update();
     }
@@ -114,7 +110,7 @@ public class HamAuto extends OpMode {
 
     @Override
     public void stop() {
-        //robot.stopShooter();
+        robot.stopShooter();
     }
 
 }
