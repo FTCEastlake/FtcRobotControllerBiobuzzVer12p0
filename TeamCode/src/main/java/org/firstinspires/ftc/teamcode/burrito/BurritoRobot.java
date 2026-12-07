@@ -26,7 +26,7 @@ public class BurritoRobot {
     private static final boolean USE_PINPOINT_ODOMETRY = false;
 
     public final MecanumDrive drive;
-    public final LimelightVision vision;
+    //public final LimelightVision vision;
 
     public BurritoRobot(HardwareMap hardwareMap) {
         if (USE_PINPOINT_ODOMETRY)
@@ -41,12 +41,12 @@ public class BurritoRobot {
             // Uses the Control Hub IMU instead of Pinpoint odometry.
             drive = new MecanumDrive(hardwareMap,
                     RevHubOrientationOnRobot.LogoFacingDirection.UP,
-                    RevHubOrientationOnRobot.UsbFacingDirection.FORWARD,
+                    RevHubOrientationOnRobot.UsbFacingDirection.RIGHT,
                     DcMotorSimple.Direction.REVERSE, DcMotorSimple.Direction.REVERSE,
                     DcMotorSimple.Direction.FORWARD, DcMotorSimple.Direction.FORWARD,
                     MAX_SPEED);
         }
 
-        vision = new LimelightVision(hardwareMap, LIMELIGHT_PIPELINE);
+        //vision = new LimelightVision(hardwareMap, LIMELIGHT_PIPELINE);
     }
 }
