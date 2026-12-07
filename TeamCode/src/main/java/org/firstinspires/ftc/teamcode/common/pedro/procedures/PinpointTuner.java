@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.frankenstein.pedro.procedures;
+package org.firstinspires.ftc.teamcode.common.pedro.procedures;
 
 import com.pedropathing.math.Pose;
 import com.pedropathing.revhub.localizers.PinpointConfig;
@@ -19,8 +19,8 @@ public class PinpointTuner extends Procedure {
         FOUR_BAR,
         CUSTOM
     }
-    public PinpointTuner() {
-        super("Pinpoint Tuner (Frankenstein)", "A procedure for tuning the Pinpoint localizer.");
+    public PinpointTuner(String robotName) {
+        super("Pinpoint Tuner - " + robotName, "A procedure for tuning the Pinpoint localizer.");
     }
 
     @Override

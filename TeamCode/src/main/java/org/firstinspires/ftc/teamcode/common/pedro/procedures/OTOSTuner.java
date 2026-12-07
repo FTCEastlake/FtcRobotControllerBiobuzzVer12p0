@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.ham.pedro.procedures;
+package org.firstinspires.ftc.teamcode.common.pedro.procedures;
 
 import com.pedropathing.math.Pose;
 import com.pedropathing.revhub.localizers.OTOSConfig;
@@ -13,8 +13,8 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import java.util.List;
 
 public class OTOSTuner extends Procedure {
-    public OTOSTuner() {
-        super("OTOS Tuner", "A procedure for tuning the OTOS localizer.");
+    public OTOSTuner(String robotName) {
+        super("OTOS Tuner - " + robotName, "A procedure for tuning the OTOS localizer.");
     }
 
     @Override

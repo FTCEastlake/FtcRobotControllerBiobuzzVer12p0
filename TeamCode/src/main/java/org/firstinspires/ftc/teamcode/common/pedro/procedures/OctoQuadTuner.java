@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.frankenstein.pedro.procedures;
+package org.firstinspires.ftc.teamcode.common.pedro.procedures;
 
 import com.pedropathing.math.Pose;
 import com.pedropathing.revhub.localizers.OctoQuadConfig;
@@ -23,8 +23,8 @@ public class OctoQuadTuner extends Procedure {
     public static double SWING_ARM = 336.877962768;
     public static double FOUR_BAR = 505.316944406;
 
-    public OctoQuadTuner() {
-        super("OctoQuad Tuner", "A procedure for tuning the OctoQuad localizer.");
+    public OctoQuadTuner(String robotName) {
+        super("OctoQuad Tuner - " + robotName, "A procedure for tuning the OctoQuad localizer.");
     }
 
     @Override

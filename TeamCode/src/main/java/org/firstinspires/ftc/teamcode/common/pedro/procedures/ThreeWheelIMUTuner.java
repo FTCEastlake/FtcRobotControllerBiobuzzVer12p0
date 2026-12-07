@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.egg.pedro.procedures;
+package org.firstinspires.ftc.teamcode.common.pedro.procedures;
 
 import com.pedropathing.math.Pose;
 import com.pedropathing.revhub.localizers.Encoder;
@@ -31,8 +31,8 @@ public class ThreeWheelIMUTuner extends Procedure {
     private static RevHubOrientationOnRobot.UsbFacingDirection usbDirection =
             RevHubOrientationOnRobot.UsbFacingDirection.BACKWARD;
 
-    public ThreeWheelIMUTuner() {
-        super("Three Wheel + IMU Tuner", "Tune three odometry pods with an IMU");
+    public ThreeWheelIMUTuner(String robotName) {
+        super("Three Wheel + IMU Tuner - " + robotName, "Tune three odometry pods with an IMU");
     }
 
     @Override

@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.egg.pedro.procedures;
+package org.firstinspires.ftc.teamcode.common.pedro.procedures;
 
 import com.pedropathing.math.Pose;
 import com.pedropathing.revhub.localizers.Encoder;
@@ -14,8 +14,8 @@ import java.util.List;
 
 public class TwoWheelTuner extends Procedure {
 
-    public TwoWheelTuner() {
-        super("Two Wheel Tuner", "A procedure for tuning the Two Wheel localizer.");
+    public TwoWheelTuner(String robotName) {
+        super("Two Wheel Tuner - " + robotName, "A procedure for tuning the Two Wheel localizer.");
     }
 
     @Override

@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.ham.pedro.procedures;
+package org.firstinspires.ftc.teamcode.common.pedro.procedures;
 
 import com.pedropathing.tuning.autotune.Display;
 import com.pedropathing.tuning.autotune.Display.FourWheelBot.Wheel;
@@ -14,8 +14,8 @@ enum Direction {
 }
 
 public class MecanumTuner extends Procedure {
-    public MecanumTuner() {
-        super("Mecanum Tuner (Ham)", "A procedure to find the directions of mecanum wheels.");
+    public MecanumTuner(String robotName) {
+        super("Mecanum Tuner - " + robotName, "A procedure to find the directions of mecanum wheels.");
     }
 
     @Override

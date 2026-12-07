@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.frankenstein.pedro.procedures;
+package org.firstinspires.ftc.teamcode.common.pedro.procedures;
 
 import static com.pedropathing.api.Paths.curve;
 import static com.pedropathing.api.Paths.line;
@@ -46,8 +46,8 @@ public class Tests extends Procedure {
     Supplier<Algorithm> algorithmSupplier;
     Function<HardwareMap, Follower> followerFunction;
 
-    public Tests(Function<HardwareMap, Drivetrain> drivetrainFunction, Function<HardwareMap, Localizer> localizerFunction, Supplier<Algorithm> algorithmSupplier) {
-        super("Tests (Frankenstein)", "A procedure for testing the Follower.");
+    public Tests(String robotName, Function<HardwareMap, Drivetrain> drivetrainFunction, Function<HardwareMap, Localizer> localizerFunction, Supplier<Algorithm> algorithmSupplier) {
+        super("Tests - " + robotName, "A procedure for testing the Follower.");
         this.drivetrainFunction = drivetrainFunction;
         this.localizerFunction = localizerFunction;
         this.algorithmSupplier = algorithmSupplier;

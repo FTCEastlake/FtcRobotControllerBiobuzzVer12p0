@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.frankenstein.pedro.procedures;
+package org.firstinspires.ftc.teamcode.common.pedro.procedures;
 
 import static com.pedropathing.utils.Utils.linearFit;
 import static com.pedropathing.utils.Utils.quadraticFit;
@@ -26,8 +26,8 @@ public class ForesightTuner extends Procedure {
     Function<HardwareMap, Localizer> localizerFunction;
     Function<HardwareMap, Drivetrain> drivetrainFunction;
 
-    public ForesightTuner(Function<HardwareMap, Localizer> localizerFunction, Function<HardwareMap, Drivetrain> drivetrainFunction) {
-        super("Foresight Tuner (Frankenstein)", "A procedure for tuning the Foresight Algorithm.");
+    public ForesightTuner(String robotName, Function<HardwareMap, Localizer> localizerFunction, Function<HardwareMap, Drivetrain> drivetrainFunction) {
+        super("Foresight Tuner - " + robotName, "A procedure for tuning the Foresight Algorithm.");
         this.localizerFunction = localizerFunction;
         this.drivetrainFunction = drivetrainFunction;
     }
