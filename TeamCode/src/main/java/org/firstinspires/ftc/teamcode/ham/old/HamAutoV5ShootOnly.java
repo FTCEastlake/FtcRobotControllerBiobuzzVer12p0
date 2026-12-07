@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.ham;
+package org.firstinspires.ftc.teamcode.ham.old;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
@@ -17,6 +17,8 @@ import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.race;
 import static com.pedropathing.ivy.groups.Groups.sequential;
+
+import org.firstinspires.ftc.teamcode.ham.HamRobot;
 
 /**
  * HAM AUTO V5 - SHOOT ONLY

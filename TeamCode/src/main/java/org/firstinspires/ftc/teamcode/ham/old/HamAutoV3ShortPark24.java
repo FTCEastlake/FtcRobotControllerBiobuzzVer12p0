@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.ham;
+package org.firstinspires.ftc.teamcode.ham.old;
 
 import org.firstinspires.ftc.teamcode.ham.pedro.Constants;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
@@ -13,34 +13,23 @@ import com.pedropathing.paths.Path;
 
 import static com.pedropathing.api.Paths.line;
 import static com.pedropathing.ivy.Scheduler.schedule;
-import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
-@Autonomous(
-        name = "Ham: Auto V2 - L Path",
-        group = "Ham"
-)
+@Autonomous(name = "Ham: Auto V3 - Short Park 24in", group = "Ham")
 @Disabled
-public class HamAutoV2LPath extends OpMode {
+public class HamAutoV3ShortPark24 extends OpMode {
     private Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();
+    private static final double PARK_DISTANCE_INCHES = -24.0;
     private final Pose startPose = poseFactory.of(0, 0, 0);
-    private final Pose cornerPose = poseFactory.of(-84, 0, 0);
-    private final Pose parkPose = poseFactory.of(-84, -24, 0);
+    private final Pose parkPose = poseFactory.of(PARK_DISTANCE_INCHES, 0, 0);
 
-    private Path startToCorner() {
-        return line(startPose, cornerPose).linear(startPose, cornerPose);
-    }
-
-    private Path cornerToPark() {
-        return line(cornerPose, parkPose).linear(cornerPose, parkPose);
+    private Path startToPark() {
+        return line(startPose, parkPose).linear(startPose, parkPose);
     }
 
     private Command autoRoutine() {
-        return sequential(
-                follow(follower, startToCorner()),
-                follow(follower, cornerToPark())
-        );
+        return follow(follower, startToPark());
     }
 
     @Override
@@ -49,7 +38,8 @@ public class HamAutoV2LPath extends OpMode {
         follower = Constants.create(hardwareMap);
         follower.setPose(startPose);
         follower.update();
-        telemetry.addLine("Ham V2 L-path ready");
+        telemetry.addLine("Ham V3 24-inch short park ready");
+        telemetry.addData("Distance", "%.1f in", PARK_DISTANCE_INCHES);
         telemetry.update();
     }
 

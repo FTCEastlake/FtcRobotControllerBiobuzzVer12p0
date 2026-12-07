@@ -1,12 +1,12 @@
 package org.firstinspires.ftc.teamcode.ham;
 
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
-import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
+import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
+import org.firstinspires.ftc.robotcore.external.navigation.Position;
 import org.firstinspires.ftc.teamcode.common.FourBarOdometry;
 
 @TeleOp(name = "Ham: TeleOp", group = "Ham")
@@ -42,7 +42,7 @@ public class HamTeleOp extends OpMode {
     @Override
     public void start() {
 
-//        robot.vision.start();
+        robot.vision.start();
     }
 
     @Override
@@ -81,7 +81,14 @@ public class HamTeleOp extends OpMode {
         //robot.drive.driveFieldCentric(-gamepad1.left_stick_y, gamepad1.left_stick_x, -gamepad1.right_stick_x, maxSpeed);
 
         // For this configuration, intake is considered the front
-        robot.drive.driveFieldCentric(gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x, maxSpeed);
+        //Pose3D tagPose = null;
+        if (gamepad1.x && (robot.vision != null)) {
+            robot.tagAligner.alignToTag(-10.35, 55.10, -163.3, telemetry);
+        } else if (gamepad1.y && (robot.vision != null)) {
+            robot.tagAligner.alignToTag(-5.2, 49.1,  161.4, telemetry);
+        } else {
+            robot.drive.driveFieldCentric(gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x, maxSpeed);
+        }
 
         telemetry.addData("Max speed", "%.2f", maxSpeed);
 
@@ -90,19 +97,28 @@ public class HamTeleOp extends OpMode {
         if (odometry != null) {
             telemetry.addData("Position (in)", "X %.2f  Y %.2f", odometry.getX(), odometry.getY());
         }
-//        Pose2D visionPose = robot.vision.getFieldPose(robot.drive.getHeading(AngleUnit.DEGREES), AngleUnit.DEGREES);
-//        if (visionPose != null) {
-//            telemetry.addData("Limelight (in)", "X %.2f  Y %.2f",
-//                    visionPose.getX(DistanceUnit.INCH), visionPose.getY(DistanceUnit.INCH));
-//        } else {
-//            telemetry.addData("Limelight", "no tags");
-//        }
+
+        if (robot.vision == null) {
+            telemetry.addData("Tag alignment", "Limelight is disabled");
+        }
+        else {
+            Pose3D tagPose = robot.tagAligner.getFirstTagPose();
+            Position tagPosition = tagPose == null ? null : tagPose.getPosition().toUnit(DistanceUnit.INCH);
+            if (tagPosition != null) {
+                telemetry.addData("AprilTag position from camera (in)",
+                        "X %.2f  Y %.2f  Z %.2f", tagPosition.x, tagPosition.y, tagPosition.z);
+                telemetry.addData("AprilTag yaw from camera (deg)", "%.1f",
+                        tagPose.getOrientation().getYaw(AngleUnit.DEGREES));
+            } else {
+                telemetry.addData("AprilTag position from camera", "no tag pose");
+            }
+        }
     }
 
     @Override
     public void stop() {
         robot.drive.stop();
         robot.stopShooter();
-//        robot.vision.stop();
+        robot.vision.stop();
     }
 }

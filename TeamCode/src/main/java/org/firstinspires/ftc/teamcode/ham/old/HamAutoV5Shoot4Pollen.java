@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.ham;
+package org.firstinspires.ftc.teamcode.ham.old;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 // DELETE THIS if @Disabled is not being used
@@ -12,6 +12,8 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.util.Range;
+
+import org.firstinspires.ftc.teamcode.ham.HamRobot;
 
 /**
  * HAM AUTO V5 - SHOOT 4 POLLEN, THEN STOP

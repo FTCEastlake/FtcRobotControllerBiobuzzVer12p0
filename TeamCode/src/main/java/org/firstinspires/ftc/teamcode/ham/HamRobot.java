@@ -10,6 +10,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 // Remove until Limelight is enabled:
 // import org.firstinspires.ftc.teamcode.common.LimelightVision;
+import org.firstinspires.ftc.teamcode.common.AprilTagAligner;
 import org.firstinspires.ftc.teamcode.common.LimelightVision;
 import org.firstinspires.ftc.teamcode.common.MecanumDrive;
 
@@ -26,11 +27,15 @@ public class HamRobot {
     public static final GoBildaPinpointDriver.EncoderDirection Y_ENCODER = GoBildaPinpointDriver.EncoderDirection.FORWARD;
 
     public static final double MAX_SPEED = 1.0;
+
+    public static final boolean USE_LIMELIGHT = true;
     public static final int LIMELIGHT_PIPELINE = 0;
+
     public static final int LAUNCHER_TARGET_VELOCITY = 15000;    //1250;  (max = 5850 rpm, 117 r[m * 50 gear ratio)
     public static final int LAUNCHER_MIN_VELOCITY = 1200;
 
     private static final boolean USE_PINPOINT_ODOMETRY = true;
+
 
     public final MecanumDrive drive;
     public final DcMotor intakeMotor;
@@ -39,6 +44,7 @@ public class HamRobot {
     public final CRServo leftIntakeServo;
     public final CRServo rightIntakeServo;
     public final LimelightVision vision;
+    public final AprilTagAligner tagAligner;
 
     public HamRobot(HardwareMap hardwareMap) {
         intakeMotor = hardwareMap.get(DcMotor.class, "intakeMotor");
@@ -73,7 +79,23 @@ public class HamRobot {
                     MAX_SPEED);
         }
 
-       vision = new LimelightVision(hardwareMap, LIMELIGHT_PIPELINE);
+        // Initialize the vision system.
+        vision = USE_LIMELIGHT ? new LimelightVision(hardwareMap, LIMELIGHT_PIPELINE) : null;
+        tagAligner = USE_LIMELIGHT ? new AprilTagAligner(drive, vision) : null;
+
+        // Initialize the tag aligner.
+        if (USE_LIMELIGHT) {
+            // Note: adjust these parameters to tune the tag alignment behavior. The defaults are reasonable.
+            double alignToleranceIn = 0.50;         // position tolerance (inches)
+            double alignYawToleranceDeg = 0.5;      // yaw tolerance (degrees)
+            double alignPowerPerInch = 0.15;        // drive power per inch of error (default 0.15)
+            double alignTurnPowerPerDegree = 0.015; // turn power per degree of yaw error (default 0.015)
+            double alignMaxPower = 0.30;            // maximum forward/strafe power (default 0.30)
+            double alignMaxTurnPower = 0.25;        // maximum turn power (default 0.25)
+            tagAligner.Init(
+                    alignToleranceIn, alignYawToleranceDeg, alignPowerPerInch,
+                    alignTurnPowerPerDegree, alignMaxPower, alignMaxTurnPower);
+        }
     }
 
     /** Runs the launcher and feeds only after it reaches the minimum shooting speed. */
