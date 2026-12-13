@@ -26,6 +26,7 @@ public class EggTeleOp extends OpMode {
         flywheel = new EggFlyWheel(hardwareMap);
 
         telemetry.addLine("Egg ready. Options resets field heading.");
+        telemetry.addData("Odometry source", EggRobot.USE_PINPOINT_ODOMETRY ? "Pinpoint" : "Control Hub IMU");
     }
 
     // Called repeatedly after you press the Init button, but before you press the Play button on the Driver Station.
@@ -57,8 +58,8 @@ public class EggTeleOp extends OpMode {
             robot.drive.resetHeading();
         }
 
-        robot.drive.driveFieldCentric(-gamepad1.left_stick_y, gamepad1.left_stick_x,
-                gamepad1.right_stick_x, maxSpeed);
+        robot.drive.driveFieldCentric(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x, maxSpeed);
+
         telemetry.addData("Max speed", "%.2f", maxSpeed);
 
         telemetry.addData("Heading (deg)", "%.2f", robot.drive.getHeading(AngleUnit.DEGREES));

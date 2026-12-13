@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.ham;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -10,7 +11,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.Position;
 import org.firstinspires.ftc.teamcode.common.FourBarOdometry;
 
 @TeleOp(name = "Ham: TeleOp", group = "Ham")
-//@Disabled
+@Disabled
 public class HamTeleOp extends OpMode {
 
     private HamRobot robot;
