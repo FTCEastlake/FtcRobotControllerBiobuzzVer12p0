@@ -46,13 +46,13 @@ public class EggAuto extends OpMode {
     private final Pose shootPose1 = poseFactory.of(14.36, 6.55, 2.85);
     private final Pose shootPose2 = poseFactory.of(16.7, 24.4, 2.47);
     private final Pose parkPose = poseFactory.of(1.06, 40.28, 2.38);
-    private boolean tagAligned;
     private Pose currentPosition;   // This will be updated as the robot moves through the routine. Initially, it is set to the startPose in init().
 
     // Camera-relative AprilTag targets {x (in), z (in), yaw (deg)}, same values as EggTeleOp.
     private static final double[] tagPoseLeft = {10.35, 61.1, 11.2};
     private static final double[] tagPoseRight = {0.52, 60.0, -16.2};
     private static final double ALIGN_TOLERANCE = 0.5;   // inches for x/z, degrees for yaw
+    private boolean tagAligned;
 
     //*************************************************************
     // Creating the routine
